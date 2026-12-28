@@ -13,7 +13,7 @@ const { cards } = Astro.props.project.data;
         <div class="frame slider" data-slider>
           <div class="track" data-track>
             {(c.slides.length ? c.slides : [null]).map(s => (
-              <div class="slide frame">{s && <Image src={s} alt="" widths={[400, 600, 900]} sizes="(min-width: 900px) 33vw, 100vw" />}</div>
+              <div class="slide frame">{s && <Image src={s} alt={c.alt ?? ''} widths={[400, 600, 900]} sizes="(min-width: 900px) 33vw, 100vw" />}</div>
             ))}
           </div>
           {c.slides.length > 1 && (
@@ -26,7 +26,7 @@ const { cards } = Astro.props.project.data;
             </div>
           )}
         </div>
-        <Ctr before={c.before} after={c.after} />
+        {c.before != null && c.after != null && <Ctr before={c.before} after={c.after} />}
       </div>
     ))}
   </div>

@@ -2,10 +2,10 @@
 title: Название проекта
 order: 2
 cards:
-  - before: 2.4
-    after: 6.1
-  - before: 1.8
-    after: 4.7
-  - before: 3.1
-    after: 7.2
+  - alt: "Карточка товара «Креатин со вкусом апельсина»"
+    slides: [./creatine-orange.webp]
+  - alt: "Карточка товара «Отпариватель»"
+    slides: [./steamer.webp]
+  - alt: "Карточка товара «Бокси», второй вариант"
+    slides: [./boxy-02.webp]
 ---

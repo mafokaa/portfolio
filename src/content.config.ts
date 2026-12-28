@@ -20,8 +20,9 @@ const projects = defineCollection({
     frames: z.array(z.union([image(), z.object({ video: z.string() })])).default([]),
     // Только для маркетплейсов: карточки с CTR до/после и слайдами 3:4
     cards: z.array(z.object({
-      before: z.number(),
-      after: z.number(),
+      before: z.number().optional(),
+      after: z.number().optional(),
+      alt: z.string().optional(),
       slides: z.array(image()).default([])
     })).default([])
   })

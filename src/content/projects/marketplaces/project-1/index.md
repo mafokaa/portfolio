@@ -2,10 +2,10 @@
 title: Название проекта
 order: 1
 cards:
-  - before: 2.4
-    after: 6.1
-  - before: 1.8
-    after: 4.7
-  - before: 3.1
-    after: 7.2
+  - alt: "Карточка товара «Тампоны»"
+    slides: [./tampons-02.webp]
+  - alt: "Карточка товара «Бокси»"
+    slides: [./boxy-1.webp]
+  - alt: "Карточка товара «Конфеты»"
+    slides: [./candy-1-7.webp]
 ---
