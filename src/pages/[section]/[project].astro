@@ -32,7 +32,8 @@ const d = project.data;
 
   <main>
     {d.frames.map((f, i) => (
-      <div class:list={['frame', { alt: i % 2 }]}>
+      <div class:list={['frame', { alt: i % 2 }]}
+        style={section.id === 'packaging' && !('video' in f) ? { aspectRatio: `${f.width} / ${f.height}` } : undefined}>
         {'video' in f
           ? <video src={f.video} autoplay loop muted playsinline preload="metadata"></video>
           : <Image src={f} alt={`${d.title} — кадр ${i + 1}`} widths={[640, 960, 1400, 2000, 2400]} sizes="(min-width: 1400px) 1400px, 100vw" loading={i === 0 ? 'eager' : 'lazy'} fetchpriority={i === 0 ? 'high' : 'auto'} />}

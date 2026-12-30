@@ -5,7 +5,8 @@ export type Project = CollectionEntry<'projects'>;
 
 export const sectionOf = (p: Project) => p.id.split('/')[0];
 export const projectHref = (p: Project) => `/${p.id}/`;
-export const isLinkable = (s: Section) => s.type === 'projects';
+export const isLinkable = (s: Section, p: Project) =>
+  s.type === 'projects' || (s.id === 'packaging' && p.data.frames.length > 0);
 
 export async function projectsBySection() {
   const all = (await getCollection('projects', p => !p.data.draft)).sort((a, b) => a.data.order - b.data.order);
@@ -14,5 +15,7 @@ export async function projectsBySection() {
 
 // Проекты со своей страницей — в порядке разделов, для ссылки «Следующий проект»
 export async function linkableProjects() {
-  return (await projectsBySection()).filter(g => isLinkable(g.section)).flatMap(g => g.projects.map(p => ({ project: p, section: g.section })));
+  return (await projectsBySection()).flatMap(({ section, projects }) =>
+    projects.filter(p => isLinkable(section, p)).map(project => ({ project, section }))
+  );
 }

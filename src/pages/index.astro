@@ -43,7 +43,7 @@ const groups = await projectsBySection();
       </header>
       {s.type === 'market'
         ? <div class="market">{projects.map(p => <MarketProject project={p} />)}</div>
-        : <div class="cards">{projects.map(p => <ProjectCard project={p} linkable={isLinkable(s)} />)}</div>}
+        : <div class="cards">{projects.map(p => <ProjectCard project={p} linkable={isLinkable(s, p)} />)}</div>}
     </section>
   ))}
 
